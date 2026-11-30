@@ -59,7 +59,8 @@ WORDING_CLAUSES := func.wrap.move func.wrap.copy func.wrap.ref
 WORDING_FRAGMENTS := \
     $(addprefix $(WORDING_DIR)/fragments/,$(addsuffix .tex,$(WORDING_CLAUSES)))
 
-# Where a run's standard error is kept for the findings check below.
+# Where wording-draft-patch keeps specgen's standard error, to check it for
+# warnings: --apply-to-draft takes no --warnings-as-errors.
 WORDING_FINDINGS := $(BUILD_DIR)/wording.findings
 
 # specgen writes here first; the fragments are copied into $(WORDING_DIR) only
@@ -80,14 +81,9 @@ endif
 # --validate prints notes as well as warnings and errors. The notes are
 # informational (helpers that are \omit'ted and named by no wording), so the
 # run fails on any warning or error, and passes notes through.
-#
-# --warnings-as-errors fails the run on a validation or docblock warning, but
-# not on one from reading the draft: the importer's (a construct kept as raw
-# LaTeX) and \asdraft's resolution are printed and the run still exits 0
-# (specgen #372). So standard error is checked as well, and a warning from
-# anywhere fails.
+# --warnings-as-errors covers every warning the run prints: validation and
+# docblock findings, and those from reading the draft and resolving \asdraft.
 define specgen_wording
-mkdir -p $(dir $(WORDING_FINDINGS)); \
 $(SPECGEN) generate $(WORDING_HEADERS) \
     --backend latex --validate --warnings-as-errors \
     --split $(1) \
@@ -96,13 +92,8 @@ $(SPECGEN) generate $(WORDING_HEADERS) \
     --root func.wrap.ref.root \
     $(2) \
     --no-compile-commands -- $(SPECGEN_CLANG_ARGS) \
-    > /dev/null 2> $(WORDING_FINDINGS); \
-status=$$?; \
-cat $(WORDING_FINDINGS) >&2; \
-if [ $$status -ne 0 ] || grep -q -E ': (warning|error):' $(WORDING_FINDINGS); then \
-    echo "error: specgen reported findings; fix the header markup" >&2; \
-    exit 1; \
-fi
+    > /dev/null \
+|| { echo "error: specgen reported findings; fix the header markup" >&2; exit 1; }
 endef
 
 # The fragments of $(1)/fragments assembled, in clause order, after the
@@ -204,8 +195,9 @@ wording-diff: ## Regenerate papers/P3574/wording/diff/, the wording marked again
 # apply` takes in a checkout of cplusplus/draft: specgen's --apply-to-draft
 # rewrites only the tokens the paper changes, so the draft's line breaks, index
 # entries and comments are left as they are. This is what a pull request to the
-# draft would contain. A change specgen cannot place in the draft's source yet
-# (specgen #346) fails the run.
+# draft would contain. A change specgen cannot place in the draft's source
+# fails the run, as does any warning, since --apply-to-draft takes no
+# --warnings-as-errors.
 #
 # Like the wording diff, it reads the draft, so the target always runs.
 

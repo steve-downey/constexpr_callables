@@ -15,7 +15,7 @@ make wording-draft-patch  # regenerate draft.patch, the change as an edit of the
 ```
 
 `make wording` needs specgen, which `uv run` installs from the `wording`
-dependency group in `pyproject.toml` at the pinned version (0.47.0; override
+dependency group in `pyproject.toml` at the pinned version (0.58.7; override
 with `make SPECGEN=specgen wording` for whatever is on `PATH`), a checkout of [the C++ working draft](https://github.com/cplusplus/draft)
 (below), and GNU Make 4.3 or newer: one specgen run writes all three
 fragments, which the makefile states as a grouped target (`&:`). Without
@@ -47,11 +47,9 @@ The rules are in `papers/P3574/wording.mk`, which the repository-root
 which lists every header each parse touched, `detail/` headers included, so
 editing a docblock regenerates the wording and editing nothing regenerates
 nothing. A run that reports a warning or an error fails, and leaves the
-checked-in fragments as they were. specgen's `--warnings-as-errors` fails on
-a validation or docblock warning but not on one from reading the draft
-([specgen #372](https://github.com/steve-downey/specgen/issues/372)), so the
-makefile also fails the run on any warning printed to standard error. Notes,
-such as an `\omit`ted helper named by no wording, are printed and allowed.
+checked-in fragments as they were: specgen's `--warnings-as-errors` covers
+every warning, including those from reading the draft. Notes, such as an
+`\omit`ted helper named by no wording, are printed and allowed.
 
 specgen's embedded Clang parses the headers against GCC 16's libstdc++, because
 `function_ref` needs `std::constant_wrapper`. The makefile finds the
