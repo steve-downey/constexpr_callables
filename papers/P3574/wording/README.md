@@ -15,7 +15,7 @@ make wording-draft-patch  # regenerate draft.patch, the change as an edit of the
 ```
 
 `make wording` needs specgen, which `uv run` installs from the `wording`
-dependency group in `pyproject.toml` at the pinned version (0.58.0; override
+dependency group in `pyproject.toml` at the pinned version (0.58.7; override
 with `make SPECGEN=specgen wording` for whatever is on `PATH`), a checkout of [the C++ working draft](https://github.com/cplusplus/draft)
 (below), and GNU Make 4.3 or newer: one specgen run writes all three
 fragments, which the makefile states as a grouped target (`&:`). Without
