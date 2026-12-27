@@ -10,6 +10,7 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 [![Lint Check (pre-commit)](https://github.com/steve-downey/constexpr_callables/actions/workflows/pre-commit-check.yml/badge.svg)](https://github.com/steve-downey/constexpr_callables/actions/workflows/pre-commit-check.yml)
 [![Coverage](https://coveralls.io/repos/github/steve-downey/constexpr_callables/badge.svg?branch=main)](https://coveralls.io/github/steve-downey/constexpr_callables?branch=main)
 ![Standard Target](https://github.com/bemanproject/beman/blob/main/images/badges/cpp29.svg)
+
 <!-- markdownlint-restore -->
 
 `beman.constexpr_callables` provides `constexpr`-enabled implementations of the standard callable wrappers.
