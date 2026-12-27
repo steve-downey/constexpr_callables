@@ -45,6 +45,12 @@ repos:
         exclude: ^papers/.*/(wg21\.bib|std\.tex|stdtex/.*)$
         args: [--ignore-words-list=FitH] # LaTeX hyperref fit option
 
+    # Embd check
+  - repo: https://github.com/ptsouchlos/embd-pre-commit
+    rev: v0.5.0
+    hooks:
+      - id: embd-status
+
     # Beman Standard checking via beman-tidy
   - repo: https://github.com/bemanproject/beman-tidy
     rev: v0.5.4
